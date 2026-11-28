@@ -11,6 +11,18 @@ public class Bill {
     String date;
     private ArrayList<milkrecord> records;
 
+    public double getTotalamount() {
+        return totalamount;
+    }
+
+    public double getTotallitres() {
+        return totallitres;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
     public Bill(int billid, int customerid, double milkrate, double amountpaid, String date) {
         this.billid = billid;
         this.customerid = customerid;
@@ -19,6 +31,7 @@ public class Bill {
         this.date = date;
         this.records = new ArrayList<>();
     }
+
 
     int getbillid() {
         return billid;
@@ -55,7 +68,7 @@ public class Bill {
     public void calculateinfo() {
         for (milkrecord r : records) {
             r.calculateinfo();
-            totallitres += r.getTotalquantity();
+            totallitres += r.gettotalquantity();
             totalamount = totallitres * milkrate;
             balance = totalamount - amountpaid;
 

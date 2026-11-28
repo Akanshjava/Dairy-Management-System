@@ -28,3 +28,25 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Java ###
+*.class
+*.log
+
+### IntelliJ ###
+.idea/
+*.iml
+
+### Build files ###
+target/
+build/
+
+### Database credentials ###
+.env
+application-local.properties
+
+### OS ###
+Thumbs.db
+
+# Database credentials
+db.properties

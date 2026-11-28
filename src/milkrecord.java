@@ -7,10 +7,11 @@ public class milkrecord {
 
     public milkrecord(int customerid, double morningquantity, double eveningquantity, String date) throws InvalidMilkQuantityException {
         this.customerid = customerid;
-        this.morningquantity = morningquantity;
-        this.eveningquantity = eveningquantity;
-        this.totalquantity = totalquantity;
+        setmorningquantity(morningquantity);
+        seteveningquantity(eveningquantity);
+
         this.date = date;
+        calculateinfo();
 
 
     }
@@ -27,7 +28,7 @@ public class milkrecord {
         return eveningquantity;
     }
 
-    double getTotalquantity() {
+    double gettotalquantity() {
         return totalquantity;
     }
 
@@ -38,14 +39,14 @@ public class milkrecord {
 
     public void setmorningquantity(double morningquantity) throws InvalidMilkQuantityException {
         if (morningquantity < 0) {
-            throw new InvalidMilkQuantityException("milk quantity negative nahi");
+            throw new InvalidMilkQuantityException("INVALID MILK QUANTITY");
         }
         this.morningquantity = morningquantity;
     }
 
     public void seteveningquantity(double eveningquantity) throws InvalidMilkQuantityException {
         if (eveningquantity < 0) {
-            throw new InvalidMilkQuantityException("milk quantity negative nahi");
+            throw new InvalidMilkQuantityException("INVALID MILK QUANTITY");
         }
         this.eveningquantity = eveningquantity;
     }
