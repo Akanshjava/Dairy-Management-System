@@ -50,7 +50,7 @@ Dairy Management System/
 1. Clone this repository:
 
    ```bash
-   git clone YOUR_REPOSITORY_URL
+   https://github.com/Akanshjava/Dairy-Management-System.git
    ```
 
 2. Open the project in IntelliJ IDEA.
