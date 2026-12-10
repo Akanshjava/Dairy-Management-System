@@ -35,6 +35,34 @@ public class BillDAO {
 
             return -1;
         }
+        public List<Bill> getAllBillRecords(){
+            List<Bill> records = new ArrayList<>();
+            try{
+                Connection conn = DBConnection.getConnection();
+                String query = "SELECT * FROM Billrecords";
+                PreparedStatement ps = conn.prepareStatement(query);
+
+                ResultSet rs = ps.executeQuery();
+                while(rs.next()) {
+                    Bill record = new Bill(
+                           rs.getInt("bill_id"),
+                           rs.getInt("customer_id"),
+                           rs.getDouble("milk_rate"),
+                           rs.getDouble("total_milk"),
+                           rs.getDouble("total_amount"),
+                           rs.getDouble("amount_paid"),
+                           rs.getDouble("balance"),
+                           rs.getString("bill_date")
+                    );
+                    records.add(record);
+                }
+
+            }catch (SQLException e){
+                e.printStackTrace();
+
+            }
+            return records;
+        }
     }
 
 

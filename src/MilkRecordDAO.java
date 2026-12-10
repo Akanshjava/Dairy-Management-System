@@ -23,26 +23,27 @@ public class MilkRecordDAO {
         }
     }
 
-    public void getAllMilkRecords(int customerId) {
+    public List<milkrecord> getAllMilkRecords() {
+        List<milkrecord> records = new ArrayList<>();
         try {
             Connection conn = DBConnection.getConnection();
-            String query = "SELECT * FROM MilkRecords WHERE customer_id =?";
+            String query = "SELECT * FROM MilkRecords";
             PreparedStatement ps = conn.prepareStatement(query);
-            ps.setInt(1, customerId);
+
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 milkrecord record = new milkrecord(
                         rs.getInt("customer_id"),
                         rs.getDouble("morningquantity"),
                         rs.getDouble("eveningquantity"),
-                        rs.getString("date").toString()
+                        rs.getString("date")
                 );
-                record.calculateinfo();
-                record.displayinfo();
+                records.add(record);
             }
+
         } catch (SQLException | InvalidMilkQuantityException e) {
             e.printStackTrace();
-        }
+        }return records;
 
     }
     public List <milkrecord> getMilkRecordByCustomerId(int customerId, int month, int year) {

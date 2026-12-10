@@ -23,13 +23,23 @@ public class Bill {
         return balance;
     }
 
-    public Bill(int billid, int customerid, double milkrate, double amountpaid, String date) {
+    public Bill(int billid, int customerid, double milkrate, double amountpaid,String date) {
         this.billid = billid;
         this.customerid = customerid;
         this.milkrate = milkrate;
         this.amountpaid = amountpaid;
         this.date = date;
         this.records = new ArrayList<>();
+    }
+    public Bill(int billid, int customerid, double milkrate, double totallitres, double totalamount, double amountpaid, double balance, String date) {
+        this.billid = billid;
+        this.customerid = customerid;
+        this.milkrate = milkrate;
+        this.totallitres = totallitres;
+        this.totalamount = totalamount;
+        this.amountpaid = amountpaid;
+        this.balance = balance;
+        this.date = date;
     }
 
 
@@ -45,12 +55,17 @@ public class Bill {
         return milkrate;
     }
 
+
     double getamountpaid() {
         return amountpaid;
     }
 
     String getdate() {
         return date;
+    }
+
+    public void setBillid(int billid) {
+        this.billid = billid;
     }
 
     public void setmilkrate(double milkrate) {

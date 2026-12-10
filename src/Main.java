@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
 import java.util.InputMismatchException;
+import java.util.concurrent.Callable;
 
 public class Main {
     public static void main(String[] args) {
@@ -32,7 +33,19 @@ public class Main {
                     break;
 
                 case 2:
-                    System.out.println("View All Customers");
+                    customerDAO = new CustomerDAO();
+                    List<customer> customers = customerDAO.getallCustomer();
+                    if (customers == null) {
+                        System.out.println("Unable to retrieve customers. Please try again!");
+                    } else if (customers.isEmpty()) {
+                        System.out.println("No customers Found!");
+
+                    } else {
+
+                        for (customer c : customers) {
+                            c.displayinfo();
+                        }
+                    }
                     break;
 
                 case 3:
@@ -40,7 +53,19 @@ public class Main {
                     break;
 
                 case 4:
-                    System.out.println("View All Milk Record");
+                    milkRecordDAO = new MilkRecordDAO();
+                    List<milkrecord> milkrecords = milkRecordDAO.getAllMilkRecords();
+                    if(milkrecords == null){
+                        System.out.println("Unable to retrieve milkrecords. Please try again!");
+                    } else if (milkrecords.isEmpty()) {
+                        System.out.println("No milkrecords Found!");
+
+                    }else{
+                        for(milkrecord m : milkrecords){
+                            m.displayinfo();
+                        }
+                    }
+
                     break;
 
                 case 5:
@@ -48,7 +73,18 @@ public class Main {
                     break;
 
                 case 6:
-                    System.out.println("View Bills");
+                    billDAO = new BillDAO();
+                    List<Bill> billrecords = billDAO.getAllBillRecords();
+                    if(billrecords == null){
+                        System.out.println("Unable to retrieve billrecords. Please try again!");
+                    } else if (billrecords.isEmpty()) {
+                        System.out.println("No Billrecord Found! ");
+
+                    }else{
+                        for(Bill b: billrecords ){
+                            b.displayonfo();
+                        }
+                    }
                     break;
 
                 case 7:
@@ -64,19 +100,6 @@ public class Main {
         }
 
 
-//
-//        String billdate = LocalDate.now().toString();
-//
-//        Bill b = new Bill(1, CustomerId, milkrate, amountpaid, billdate);
-//        if (m1 != null) {
-//            b.addrecord(m1);
-//        }
-//        b.calculateinfo();
-//        b.displayonfo();
-//
-//        BillDAO billDAO = new BillDAO();
-//        int billid = billDAO.insertBill(b);
-//        System.out.println("Generated Bill " + billid);
     }
 
     public static void addCustomer(Scanner sc, CustomerDAO customerDAO) {
@@ -239,16 +262,16 @@ public class Main {
         String billdate = LocalDate.now().toString();
 
         Bill b = new Bill(0, customerId, milkrate, amountpaid, billdate);
-        for(milkrecord r : records){
+        for (milkrecord r : records) {
             b.addrecord(r);
 
         }
 
         b.calculateinfo();
-        b.displayonfo();
-
 
         int billid = billDAO.insertBill(b);
+        b.setBillid(billid);
+        b.displayonfo();
         System.out.println("Generated Bill " + billid);
 
 
