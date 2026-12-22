@@ -8,8 +8,23 @@ import java.util.concurrent.Callable;
 
 public class Main {
     public static void main(String[] args) {
-        Menu menu = new Menu();
         Scanner sc = new Scanner(System.in);
+        LoginService loginService = new LoginService();
+        boolean isLoggedIn = false;
+        while (!isLoggedIn) {
+            System.out.println("Enter your username: ");
+            String username = sc.nextLine();
+            System.out.println("Enter your password: ");
+            String password = sc.nextLine();
+
+            if (loginService.login(username, password)) {
+                isLoggedIn = true;
+                System.out.println("login succesful!");
+            } else {
+                System.out.println("Invalid username or password!");
+            }
+        }
+        Menu menu = new Menu();
         CustomerDAO customerDAO = new CustomerDAO();
         MilkRecordDAO milkRecordDAO = new MilkRecordDAO();
         BillDAO billDAO = new BillDAO();
@@ -55,13 +70,13 @@ public class Main {
                 case 4:
                     milkRecordDAO = new MilkRecordDAO();
                     List<milkrecord> milkrecords = milkRecordDAO.getAllMilkRecords();
-                    if(milkrecords == null){
+                    if (milkrecords == null) {
                         System.out.println("Unable to retrieve milkrecords. Please try again!");
                     } else if (milkrecords.isEmpty()) {
                         System.out.println("No milkrecords Found!");
 
-                    }else{
-                        for(milkrecord m : milkrecords){
+                    } else {
+                        for (milkrecord m : milkrecords) {
                             m.displayinfo();
                         }
                     }
@@ -75,13 +90,13 @@ public class Main {
                 case 6:
                     billDAO = new BillDAO();
                     List<Bill> billrecords = billDAO.getAllBillRecords();
-                    if(billrecords == null){
+                    if (billrecords == null) {
                         System.out.println("Unable to retrieve billrecords. Please try again!");
                     } else if (billrecords.isEmpty()) {
                         System.out.println("No Billrecord Found! ");
 
-                    }else{
-                        for(Bill b: billrecords ){
+                    } else {
+                        for (Bill b : billrecords) {
                             b.displayonfo();
                         }
                     }
@@ -101,6 +116,7 @@ public class Main {
 
 
     }
+
 
     public static void addCustomer(Scanner sc, CustomerDAO customerDAO) {
         String name;
@@ -276,4 +292,5 @@ public class Main {
 
 
     }
+
 }
